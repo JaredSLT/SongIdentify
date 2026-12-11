@@ -201,6 +201,7 @@ int songid_proc_run(char *const argv[], int timeout_ms, songid_proc_result *out)
     reap(pid, &status);
 
     out->stdout_buf = buf;
+    out->stdout_len = len;
     out->timed_out = timed_out;
     if (WIFEXITED(status)) {
         out->exit_code = WEXITSTATUS(status);
